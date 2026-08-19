@@ -1,0 +1,23 @@
+# Java
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment/secrets
+.env
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db

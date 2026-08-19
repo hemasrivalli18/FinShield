@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS finshield;
+USE finshield;
+
+CREATE TABLE IF NOT EXISTS transactions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    type VARCHAR(20) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    category VARCHAR(80) NOT NULL,
+    location VARCHAR(120),
+    description VARCHAR(255),
+    suspicious BOOLEAN DEFAULT FALSE,
+    risk_score INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS budgets (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    month_year VARCHAR(7) NOT NULL UNIQUE,
+    amount DECIMAL(12,2) NOT NULL
+);
